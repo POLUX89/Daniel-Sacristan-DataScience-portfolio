@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Sacristán — Data Science Portfolio</title>
 <meta name="description" content="Data science portfolio blending military aviation discipline with Python, statistics and machine learning.">
+<link rel="canonical" href="https://polux89.github.io/Daniel-Sacristan-DataScience-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://polux89.github.io/Daniel-Sacristan-DataScience-portfolio/">
 <meta property="og:title" content="Daniel Sacristán — Data Science Portfolio">
-<meta property="og:description" content="Helicopter pilot → Data Scientist. Python, statistics and machine learning projects.">
-<meta property="og:image" content="https://avatars.githubusercontent.com/u/183035631?v=4">
+<meta property="og:description" content="Helicopter pilot → Data Scientist. Data pipelines, Spanish NLP and deployed apps, each with its limits stated.">
+<meta property="og:image" content="https://polux89.github.io/Daniel-Sacristan-DataScience-portfolio/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚁</text></svg>">
 <style>
   :root {
@@ -105,42 +111,43 @@
   .about p + p { margin-top: 12px; }
   .about .quote { color: var(--muted); font-style: italic; }
 
-  /* ---------- Project cards ---------- */
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+  /* ---------- Projects: one full-width row each, chart beside the text ---------- */
+  .note { color: var(--muted); font-size: .92rem; margin: -8px 0 18px; }
+  .projects { display: grid; gap: 20px; }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
     box-shadow: var(--shadow);
     padding: 22px;
-    display: flex; flex-direction: column; gap: 10px;
-    transition: transform .12s ease;
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 12fr);
+    gap: 24px;
+    align-items: start;
   }
-  .card:hover { transform: translateY(-3px); }
-  /* Preview strip. `contain` rather than `cover`: these are charts, and cropping
-     one would cut off axis labels or confusion-matrix cells. */
+  .card .body { display: flex; flex-direction: column; gap: 12px; }
+  /* `contain`, not `cover`: these are charts, and cropping would cut labels.
+     height:auto keeps the height attribute from overriding aspect-ratio. */
   .card .preview {
     display: block;
     width: 100%;
-    /* height:auto is required — the width/height attributes map to CSS height,
-       which would otherwise pin the box and defeat aspect-ratio. */
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: contain;
     background: #0e1117;
     border: 1px solid var(--border);
     border-radius: 10px;
-    margin-bottom: 4px;
+  }
+  @media (max-width: 760px) {
+    .card { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px; }
   }
   .card .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .card h3 { font-size: 1.05rem; }
-  .card p { color: var(--muted); font-size: .93rem; flex-grow: 1; }
+  .card h3 { font-size: 1.15rem; line-height: 1.35; }
+  .card p { color: var(--muted); font-size: .95rem; }
   .card .finding {
     border-left: 3px solid var(--accent);
     padding-left: 10px;
-    font-size: .88rem;
-    color: var(--muted);
-    flex-grow: 0;
+    color: var(--text);
   }
   /* "You can try this right now" — a filled block rather than the finding's
      rule, so it reads as an invitation and not as more commentary. */
@@ -148,9 +155,7 @@
     background: var(--accent-soft);
     border-radius: 9px;
     padding: 9px 12px;
-    font-size: .86rem;
     color: var(--text);
-    flex-grow: 0;
   }
   .pill {
     font-size: .72rem; font-weight: 700; letter-spacing: .03em;
@@ -160,7 +165,8 @@
   .pill.wip  { background: var(--pill-wip-bg);  color: var(--pill-wip-fg); }
   .pill.next { background: var(--pill-next-bg); color: var(--pill-next-fg); }
   .pill.thesis { background: var(--pill-thesis-bg); color: var(--pill-thesis-fg); }
-  .card .links { display: flex; gap: 14px; flex-wrap: wrap; }
+  .card .links { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+  .card p a { color: var(--accent); }
   .card .links a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: .9rem; }
   .card .links .muted-note { color: var(--muted); font-size: .85rem; font-style: italic; }
   .card .links a:hover { text-decoration: underline; }
@@ -175,6 +181,14 @@
     font-size: .88rem; font-weight: 600;
     color: var(--text);
     box-shadow: var(--shadow);
+  }
+
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .btn:focus-visible { border-radius: 999px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+    .btn:hover { transform: none; }
   }
 
   /* ---------- Footer ---------- */
@@ -219,71 +233,82 @@
     <div class="about">
       <p>I'm a <strong>Captain in the Colombian Air Force</strong> — UH-60 Black Hawk copilot and UH-1 pilot with <strong>1500+ flight hours</strong> — transitioning into <strong>data science</strong>.</p>
       <p>My path into data began while recovering from a stroke: I started building dashboards to track my own rehabilitation — therapy, training load, sleep and recovery — and what began as personal tracking grew into deployed, tested analytics applications and a new career direction.</p>
-      <p>I work <strong>end to end</strong>: ingestion pipelines that update themselves on GitHub Actions, SQL and pandas over parquet, transformer fine-tuning published to the Hugging Face Hub, and apps other people can actually open. Every model ships with a card and a datasheet, because a number without its limits is not a result.</p>
+      <p>I work <strong>end to end</strong>: ingestion pipelines that update themselves on GitHub Actions, SQL and pandas over parquet, transformer fine-tuning published to the Hugging Face Hub, and apps other people can actually open. My published model comes with a model card, a datasheet and a data statement, because a number without its limits is not a result.</p>
       <p class="quote">Flying taught me habits that transfer directly: checklists become reproducible pipelines, risk management becomes honest uncertainty, and a preflight brief becomes a result someone can act on.</p>
     </div>
   </section>
 
   <section id="projects">
     <h2>📂 Projects</h2>
-    <div class="grid">
+    <p class="note">The live apps run on free hosting and sleep when idle. If you see a wake-up button, press it and allow about a minute.</p>
+    <div class="projects">
 
       <article class="card">
-        <div class="top">
-          <h3>🏋️ Rehab Strength Dashboard</h3>
-          <span class="pill live">LIVE</span>
-        </div>
-        <img class="preview" src="./assets/previews/rehab-strength.jpg" loading="lazy" width="1200" height="607" alt="Estimated 1RM for one exercise before and after the stroke, with a 15-day moving average">
-
-        <p>Streamlit dashboard integrating three independent data sources, with SHAP-explained models and stationarity testing (ADF/KPSS). Sleep-quality classifier scores <strong>ROC-AUC 0.77</strong> and 0.70 accuracy under 5-fold cross-validation.</p>
-        <p class="finding">That AUC swings from 0.56 to 0.92 across folds (±0.15) on a small personal sample — the model is directional, not diagnostic. Same discipline applies to the data: no forward-filling, no assumed "today".</p>
-        <p class="try">🧪 <strong>Nothing to upload.</strong> One click loads a fully synthetic dataset — every tab, model and SHAP plot is explorable with zero real health data.</p>
-        <div class="links">
-          <a href="https://rehab-strength.streamlit.app" target="_blank" rel="noopener">Live app »</a>
-          <a href="https://github.com/POLUX89/rehab-strength" target="_blank" rel="noopener">Repository</a>
+        <img class="preview" src="./assets/previews/rehab-strength.jpg" loading="lazy" width="1200" height="607" alt="Estimated one-rep max for one exercise before and after the stroke, with a 15-day moving average">
+        <div class="body">
+          <div class="top">
+            <h3>🏋️ Rehab Strength Dashboard</h3>
+            <span class="pill live">LIVE</span>
+          </div>
+          <p>Streamlit app that joins three separate sources (workouts, sleep and recovery) into one weekly view, with stationarity tests and SHAP-explained models.</p>
+          <p class="finding">The sleep classifiers are tuned for F2, because missing a bad night costs more than a false alarm, and validated in time order so the future never leaks into the past. Late data is shown as late, never filled in.</p>
+          <p class="try">🧪 <strong>Nothing to upload.</strong> “Try with synthetic data” opens every tab with zero real health data.</p>
+          <div class="links">
+            <a href="https://rehab-strength.streamlit.app" target="_blank" rel="noopener">Live app »</a>
+            <a href="https://github.com/POLUX89/rehab-strength" target="_blank" rel="noopener">Repository</a>
+          </div>
         </div>
       </article>
 
       <article class="card">
-        <div class="top">
-          <h3>📰 NLP — Fake News Colombia</h3>
-          <span class="pill live">LIVE</span>
-        </div>
-        <img class="preview" src="./assets/previews/nlp-fake-news.jpg" loading="lazy" width="1200" height="958" alt="Test-set confusion matrix: the Verdadero row is empty, every example misclassified">
-
-        <p>BETO fine-tuned on 2,935 fact-checks harvested from ColombiaCheck's ClaimReview markup, published on the Hugging Face Hub with model card, datasheet and data statement.</p>
-        <p class="finding">macro-F1 0.405 vs 0.386 for the TF-IDF baseline — but "Verdadero" scores 0.00 with only 93 examples. It is a Falso/Cuestionable discriminator, not a truth detector, and the model card says so.</p>
-        <div class="links">
-          <a href="https://beto-colombiacheck.streamlit.app/" target="_blank" rel="noopener">Live demo »</a>
-          <a href="https://huggingface.co/polux89/beto-colombiacheck" target="_blank" rel="noopener">🤗 Model</a>
-          <a href="https://github.com/POLUX89/NLP-Fake-News-Colombia" target="_blank" rel="noopener">Repository</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="top">
-          <h3>⚡ Energy Price Forecasting</h3>
-          <span class="pill wip">IN PROGRESS</span>
-        </div>
-        <img class="preview" src="./assets/previews/energy-forecast.svg" loading="lazy" width="800" height="450" alt="Stylised hourly spot price series with a scarcity peak">
-
-        <p>Self-updating GitHub Actions pipeline that backfilled 1,107,336 raw records into 101,256 continuous hourly observations of Colombia's spot price (<em>precio de bolsa</em>) since 2015 — no gaps, no nulls — and refreshes daily with no server.</p>
-        <p class="finding">XM's settlement versions don't mature in name order: <code>TX3</code>+ adjustments are published after the <code>TXF</code> invoice, so the naive ordering left 47% of hours stale.</p>
-        <div class="links">
-          <a href="https://github.com/POLUX89/Forecast-Energy-StockChange-Colombia" target="_blank" rel="noopener">Repository</a>
+        <img class="preview" src="./assets/previews/nlp-fake-news.svg" loading="lazy" width="640" height="360" alt="Confusion matrix on 439 test claims: none of the 14 Verdadero claims is recognized, 9 are predicted Falso and 5 Cuestionable">
+        <div class="body">
+          <div class="top">
+            <h3>📰 NLP — Fake News Colombia</h3>
+            <span class="pill live">LIVE</span>
+          </div>
+          <p>BETO, a Spanish BERT, fine-tuned on 2,935 ColombiaCheck fact-checks and published on the Hugging Face Hub with a model card, a datasheet and a data statement.</p>
+          <p class="finding">Macro-F1 is 0.405 against 0.386 for a TF-IDF baseline, and it recognizes none of the true claims. The signal is not in the wording of a claim, so this is not a truth detector.</p>
+          <p><strong>What came next:</strong> <a href="https://github.com/POLUX89/evidence-retrieval-co" target="_blank" rel="noopener">evidence-retrieval-co</a>, in early development, looks for sourced, dated evidence instead of predicting a verdict. It starts with a permissions audit of 74 domains, and its collector refuses any source that has not been cleared.</p>
+          <div class="links">
+            <a href="https://beto-colombiacheck.streamlit.app/" target="_blank" rel="noopener">Live demo »</a>
+            <a href="https://huggingface.co/polux89/beto-colombiacheck" target="_blank" rel="noopener">🤗 Model</a>
+            <a href="https://github.com/POLUX89/NLP-Fake-News-Colombia" target="_blank" rel="noopener">Repository</a>
+          </div>
         </div>
       </article>
 
       <article class="card">
-        <div class="top">
-          <h3>🚁 ASRS Rotorcraft NLP</h3>
-          <span class="pill thesis">THESIS</span>
+        <img class="preview" src="./assets/previews/energy-forecast.svg" loading="lazy" width="640" height="360" alt="Weekly mean of Colombia's hourly spot price from 2015 to 2026, peaking at 2,153 COP per kWh in the week to 3 November 2024">
+        <div class="body">
+          <div class="top">
+            <h3>⚡ Energy Price Forecasting</h3>
+            <span class="pill wip">IN PROGRESS</span>
+          </div>
+          <p>A GitHub Actions pipeline that refreshes Colombia's hourly electricity spot price every morning: 1.1 million raw records turned into more than 100,000 consecutive hours since 2015, with no gaps. The data layer is done; the forecasting models come next.</p>
+          <p class="finding">The market operator's price revisions don't mature in the order their names suggest. Sorting by name would leave about 47% of hours with a stale price.</p>
+          <p>The final table is built twice, in pandas and in DuckDB SQL, and CI tests that the two agree.</p>
+          <div class="links">
+            <a href="https://github.com/POLUX89/Forecast-Energy-StockChange-Colombia" target="_blank" rel="noopener">Repository</a>
+            <a href="https://github.com/POLUX89/Forecast-Energy-StockChange-Colombia/tree/main/sql" target="_blank" rel="noopener">SQL queries</a>
+            <a href="https://github.com/POLUX89/Forecast-Energy-StockChange-Colombia/blob/main/DATASHEET.md" target="_blank" rel="noopener">Datasheet</a>
+          </div>
         </div>
-        <img class="preview" src="./assets/previews/asrs-rotorcraft.svg" loading="lazy" width="800" height="450" alt="Rotorcraft silhouette whose rotor dissolves into narratives feeding a classifier">
+      </article>
 
-        <p>MSc thesis: NLP over NASA ASRS incident narratives for taxonomic coverage of rotorcraft operations.</p>
-        <p class="finding">Evaluation is disaggregated by slice and audited against the ~250 reports covering aircraft I have flown — ASRS is voluntary and self-selected, so it cannot measure rates.</p>
-        <div class="links"><span class="muted-note">Repository private until defense</span></div>
+      <article class="card">
+        <img class="preview" src="./assets/previews/asrs-rotorcraft.svg" loading="lazy" width="640" height="360" alt="Illustration of a helicopter incident report next to a set of fixed categories, one of them a question mark">
+        <div class="body">
+          <div class="top">
+            <h3>🚁 ASRS Rotorcraft NLP</h3>
+            <span class="pill thesis">THESIS</span>
+          </div>
+          <p>My MSc thesis asks how well the taxonomies in NASA's Aviation Safety Reporting System cover helicopter operations, starting from what reporters write in their own words.</p>
+          <p class="finding">Reporting to ASRS is voluntary, so these narratives can describe what happened but not how often it happens.</p>
+          <div class="links">
+            <span class="muted-note">Repository private until defense</span>
+          </div>
+        </div>
       </article>
 
     </div>
@@ -298,7 +323,7 @@
       <span class="chip">🤗 Transformers</span>
       <span class="chip">⚡ Streamlit</span>
       <span class="chip">📓 Jupyter</span>
-      <span class="chip">🗄️ SQL</span>
+      <span class="chip">🗄️ SQL (DuckDB)</span>
       <span class="chip">📊 Power BI</span>
       <span class="chip">📈 Excel</span>
       <span class="chip">🔧 Git &amp; GitHub Actions</span>

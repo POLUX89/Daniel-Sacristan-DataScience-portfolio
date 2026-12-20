@@ -16,17 +16,17 @@ Colombian Air Force captain (UH-60 Black Hawk copilot / UH-1 pilot) transitionin
 
 ## 📂 Projects
 
+*The live apps run on free hosting and sleep when idle. If you see a wake-up button, press it and allow about a minute.*
+
 ### 1️⃣ Rehab Strength Dashboard (Streamlit) ✅
 **Repo:** [POLUX89/rehab-strength](https://github.com/POLUX89/rehab-strength)  
 **Live app:** [rehab-strength.streamlit.app](https://rehab-strength.streamlit.app)  
 
 > 🧪 **Nothing to upload.** The app ships a fully synthetic dataset: one click loads every tab, model and SHAP plot with **zero real health data**. A personal-data dashboard that a stranger can still explore end to end.
 
-Streamlit dashboard integrating **three independent data sources** (workouts, sleep, recovery), with estimated 1RM (Epley), stationarity testing (ADF/KPSS), hypothesis testing, and regression + classification models explained with **SHAP**. CI, tests and a live deployment.
+Streamlit app that joins **three separate sources** (workouts, sleep, recovery) into one weekly view, with estimated 1RM (Epley), stationarity tests (ADF/KPSS), hypothesis testing, and regression and classification models explained with **SHAP**. CI, tests and a live deployment.
 
-Sleep-quality classification under **5-fold cross-validation**: **ROC-AUC 0.77**, accuracy 0.70.
-
-> **Finding:** that AUC swings from **0.56 to 0.92 across folds** (±0.15) on a small personal sample. The spread is wide enough that the model is **directional, not diagnostic** — reporting the mean alone would overstate it. The same discipline applies to the data itself: no forward-filling, no assumed "today"; delayed data is shown as delayed, which in a rehabilitation context is the difference between a real trend and an artifact.
+> **Finding:** the sleep classifiers are tuned for **F2**, because missing a bad night costs more than a false alarm, and validated **in time order** so the future never leaks into the past. Late data is shown as late, never filled in: in rehabilitation, that is the difference between a real trend and an artifact.
 
 ---
 
@@ -36,35 +36,37 @@ Sleep-quality classification under **5-fold cross-validation**: **ROC-AUC 0.77**
 **Model:** 🤗 [polux89/beto-colombiacheck](https://huggingface.co/polux89/beto-colombiacheck) *(published on the Hugging Face Hub)*  
 **BETO** fine-tuned on **2,935 fact-checks** harvested from ColombiaCheck's **ClaimReview markup** (schema.org JSON-LD), published on the **Hugging Face Hub** with model card, datasheet and data statement. The model input is the *neutral claim* (~10 words), not the headline — the headline states the verdict and would leak the label. Split 70/15/15 frozen by seed; test evaluated once.
 
-> **Finding:** macro-F1 **0.405** vs **0.386** for the TF-IDF baseline (95% bootstrap CI 0.371–0.440) — but the `Verdadero` class scores **0.00**, with only 93 examples in the corpus. It is a `Falso`/`Cuestionable` discriminator, **not a truth detector**, and the model card says so explicitly.
+> **Finding:** macro-F1 **0.405** vs **0.386** for the TF-IDF baseline (95% bootstrap CI 0.371–0.440), and it recognizes **none of the 14 true claims** in the test set. The signal is not in the wording of a claim, so this is **not a truth detector**, and the model card says so.
+
+**What came next:** [evidence-retrieval-co](https://github.com/POLUX89/evidence-retrieval-co) *(early development)* looks for **sourced, dated evidence** instead of predicting a verdict. It starts with a permissions audit of 74 domains, and its collector refuses any source that has not been cleared.
 
 ---
 
 ### 3️⃣ Energy Price Forecasting – Colombia 🚧
 **Repo:** [POLUX89/Forecast-Energy-StockChange-Colombia](https://github.com/POLUX89/Forecast-Energy-StockChange-Colombia)  
-**Status:** in progress  
-Forecasting Colombia's **hourly wholesale electricity spot price** (*precio de bolsa*) from public **SIMEM/XM** data. A **self-updating pipeline** on GitHub Actions backfilled **1,107,336 raw records into 101,256 continuous hourly observations** since 2015 — **no gaps, no nulls** — and refreshes every morning with no server and no manual step. Ingestion is idempotent; the raw layer keeps every settlement version, accumulating a point-in-time record for honest backtesting.
+**Status:** data layer done, forecasting models next  
+A GitHub Actions pipeline that refreshes Colombia's **hourly wholesale electricity spot price** (*precio de bolsa*) every morning from public **SIMEM/XM** data: **1.1 million raw records** turned into **more than 100,000 consecutive hours** since 2015, with no gaps. The final table is built twice, in pandas and in [DuckDB SQL](https://github.com/POLUX89/Forecast-Energy-StockChange-Colombia/tree/main/sql), and CI tests that the two agree. Documented with a [datasheet](https://github.com/POLUX89/Forecast-Energy-StockChange-Colombia/blob/main/DATASHEET.md).
 
-> **Finding:** XM's settlement versions **don't mature in name order** — the `TX3`+ adjustments are published *after* the `TXF` invoice. Using the naive ordering left **47% of hours stale**. Over 89% of hours are revised by more than 1 COP/kWh between first and definitive version.
+> **Finding:** the market operator's price revisions **don't mature in the order their names suggest**: `TX3` and later adjustments are published *after* the `TXF` invoice. Sorting by name would leave about **47% of hours** with a stale price.
 
 ---
 
 ### 4️⃣ ASRS Rotorcraft NLP – MSc Thesis 🎓
 **Status:** in progress — *repository private until defense*  
-**NLP** on **NASA ASRS** aviation safety reports: taxonomic coverage of incident narratives in **rotorcraft operations**. Combines transformer-based classification with **disaggregated evaluation**, auditing model output against the ~250 reports covering the aircraft I have flown (UH-60, UH-1) with **1500+ flight hours** of domain expertise. Documented with model card, datasheet and data statement.
+My thesis asks how well the taxonomies in **NASA's Aviation Safety Reporting System (ASRS)** cover **helicopter operations**, starting from what reporters write in their own words.
 
-> **Finding (by design):** ASRS is **voluntary and self-selected**, so it cannot be used to measure incident rates or compare operators. Stating what the dataset *cannot* answer is part of the thesis, not a footnote.
+> **Limit:** reporting to ASRS is **voluntary**, so these narratives can describe what happened but not how often it happens.
 
 ---
 
 ## 🛠 Tech & Tools
 
 - **Python** — pandas, scikit-learn, ETL, statistical testing
-- **NLP** — Hugging Face Transformers, BETO, spaCy, web scraping
-- **Time series** — forecasting, self-updating ingestion pipelines
+- **NLP** — Hugging Face Transformers, BETO, web scraping
+- **Time series** — stationarity analysis, self-updating ingestion pipelines
 - **Streamlit** — interactive dashboards, deployed apps
 - **Git & GitHub Actions** — version control, CI, automated pipelines
-- **SQL** — querying and data extraction
+- **SQL** — DuckDB over parquet: window functions, CTEs, tested against pandas
 - **Power BI / Excel** — dashboards, KPIs, modeling
 
 ---

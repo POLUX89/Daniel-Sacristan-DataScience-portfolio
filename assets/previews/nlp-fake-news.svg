@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="BETO confusion matrix on 439 test claims. None of the 14 Verdadero claims is recognized: 9 are predicted Falso and 5 Cuestionable.">
+<rect width="640" height="360" fill="#0e1117"/>
+<text x="22.0" y="36.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#e8eef4" text-anchor="start">BETO on 439 test claims</text>
+<text x="22.0" y="62.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#a9bac9" text-anchor="start">Rows: true verdict. Columns: predicted. Shade: share of row.</text>
+<text x="250.0" y="102.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#a9bac9" text-anchor="middle">Falso</text>
+<text x="394.0" y="102.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#a9bac9" text-anchor="middle">Cuestionable</text>
+<text x="538.0" y="102.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#a9bac9" text-anchor="middle">Verdadero</text>
+<text x="164.0" y="151.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#e8eef4" text-anchor="end">Falso</text>
+<rect x="179.5" y="113.5" width="141" height="63" rx="4" fill="#2c75cd"/>
+<text x="250.0" y="153.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#e8eef4" text-anchor="middle">266</text>
+<rect x="323.5" y="113.5" width="141" height="63" rx="4" fill="#153a67"/>
+<text x="394.0" y="153.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#e8eef4" text-anchor="middle">61</text>
+<rect x="467.5" y="113.5" width="141" height="63" rx="4" fill="#122437"/>
+<text x="538.0" y="153.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#e8eef4" text-anchor="middle">9</text>
+<text x="164.0" y="217.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#e8eef4" text-anchor="end">Cuestionable</text>
+<rect x="179.5" y="179.5" width="141" height="63" rx="4" fill="#2061b0"/>
+<text x="250.0" y="219.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#e8eef4" text-anchor="middle">49</text>
+<rect x="323.5" y="179.5" width="141" height="63" rx="4" fill="#1d58a4"/>
+<text x="394.0" y="219.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#e8eef4" text-anchor="middle">40</text>
+<rect x="467.5" y="179.5" width="141" height="63" rx="4" fill="#12202f"/>
+<text x="538.0" y="219.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#e8eef4" text-anchor="middle">0</text>
+<text x="164.0" y="283.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#e8eef4" text-anchor="end">Verdadero</text>
+<rect x="179.5" y="245.5" width="141" height="63" rx="4" fill="#2468bc"/>
+<text x="250.0" y="285.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#e8eef4" text-anchor="middle">9</text>
+<rect x="323.5" y="245.5" width="141" height="63" rx="4" fill="#195198"/>
+<text x="394.0" y="285.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#e8eef4" text-anchor="middle">5</text>
+<rect x="467.5" y="245.5" width="141" height="63" rx="4" fill="#12202f"/>
+<text x="538.0" y="285.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#e8eef4" text-anchor="middle">0</text>
+<rect x="468.5" y="246.5" width="139" height="61" rx="4" fill="none" stroke="#e8eef4" stroke-width="2"/>
+<text x="610.0" y="338.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#e8eef4" text-anchor="end">0 of 14 true claims recognized</text>
+</svg>
